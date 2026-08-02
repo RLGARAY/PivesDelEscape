@@ -17,7 +17,7 @@ const theme = createTheme({
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <MantineProvider defaultColorScheme="dark" theme={theme}>
-      <BrowserRouter basename="/WebPivesAG">
+      <BrowserRouter>
         <App />
       </BrowserRouter>
     </MantineProvider>
