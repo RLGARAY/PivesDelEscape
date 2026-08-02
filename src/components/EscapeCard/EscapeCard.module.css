@@ -1,0 +1,75 @@
+.motionWrapper {
+  height: 100%;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Image placeholder (more compact aspect ratio) ── */
+.imagePlaceholder {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.gradientBg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 50%;
+  padding: 1px;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Text content ── */
+.title {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.review {
+  flex-grow: 1;
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+/* ── Ratings strip ── */
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}

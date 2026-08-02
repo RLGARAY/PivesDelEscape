@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Álvaro",
+    "role": "Rabo Largo",
+    "top5": [
+      "Nombre de sala 1",
+      "Nombre de sala 2",
+      "Nombre de sala 3",
+      "Nombre de sala 4",
+      "Nombre de sala 5"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Jesús",
+    "role": "Enano Cabron",
+    "top5": [
+      "Nombre de sala 1",
+      "Nombre de sala 2",
+      "Nombre de sala 3",
+      "Nombre de sala 4",
+      "Nombre de sala 5"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Juan",
+    "role": "Amego Sigarro",
+    "top5": [
+      "Nombre de sala 1",
+      "Nombre de sala 2",
+      "Nombre de sala 3",
+      "Nombre de sala 4",
+      "Nombre de sala 5"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Pablo",
+    "role": "Monster Enguller",
+    "top5": [
+      "Nombre de sala 1",
+      "Nombre de sala 2",
+      "Nombre de sala 3",
+      "Nombre de sala 4",
+      "Nombre de sala 5"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Rubén",
+    "role": "Folla Madres",
+    "top5": [
+      "Psicofonía",
+      "Tu también soñarás",
+      "Paranoia",
+      "La logia negra",
+      "El hotel de los suicidas"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Sergio",
+    "role": "Maricón",
+    "top5": [
+      "Nombre de sala 1",
+      "Nombre de sala 2",
+      "Nombre de sala 3",
+      "Nombre de sala 4",
+      "Nombre de sala 5"
+    ]
+  }
+]

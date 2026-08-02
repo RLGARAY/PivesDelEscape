@@ -1,0 +1,181 @@
+/* ── Wrapper ── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Bar ── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Search ── */
+.searchInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  height: 34px;
+  padding-inline: 0.625rem;
+  transition: border-color 0.2s;
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: rgba(255, 215, 0, 0.5);
+  outline: none;
+}
+
+.clearIcon {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+.clearIcon:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+/* ── Filters Button ── */
+.filtersBtn {
+  position: relative;
+  white-space: nowrap;
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.8125rem;
+  height: 34px;
+  padding-inline: 0.75rem;
+  transition: border-color 0.2s, color 0.2s;
+  gap: 0.375rem;
+}
+
+.filtersBtn:hover {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--text-primary) !important;
+}
+
+.filtersBtnActive {
+  border-color: rgba(255, 215, 0, 0.4) !important;
+  color: var(--text-primary) !important;
+}
+
+.filterCount {
+  background-color: #FFD700 !important;
+  color: #000 !important;
+  font-weight: 700;
+  font-size: 0.65rem;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 2px;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+  color: var(--text-secondary);
+}
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ── Popover ── */
+.popoverDropdown {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 0 !important;
+}
+
+.popoverContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.popoverInput {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.8125rem;
+  height: 32px;
+}
+
+.popoverInput:focus {
+  border-color: rgba(255, 215, 0, 0.5) !important;
+}
+
+.innerDropdown {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.divider {
+  border-color: var(--border-subtle) !important;
+  margin-block: 0.25rem;
+}
+
+.clearAllBtn {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: var(--text-secondary) !important;
+  padding: 0 !important;
+  height: auto !important;
+  margin-top: -0.25rem;
+}
+.clearAllBtn:hover {
+  color: var(--text-primary) !important;
+}
+
+/* ── Active chips row ── */
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  overflow: hidden;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.625rem;
+  background-color: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #FFD700;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(255, 215, 0, 0.6);
+  transition: color 0.15s;
+  line-height: 0;
+}
+.chipRemove:hover {
+  color: #FFD700;
+}
+
+/* ── Mantine label override ── */
+:global(.mantine-Select-label),
+:global(.mantine-TextInput-label) {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
