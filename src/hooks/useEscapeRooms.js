@@ -18,8 +18,8 @@ export function useEscapeRooms() {
         try {
           const enrichedData = results.data.map(room => {
             const estado = room.Fecha ? 'jugada' : 'pendiente';
-            const tematicas = room['Temáticas'] 
-              ? room['Temáticas'].split(',').map(t => t.trim()).filter(Boolean)
+            const tematicas = room['Temáticas']
+              ? room['Temáticas'].split(/[,/]/).map(t => t.trim()).filter(Boolean)
               : [];
             const slug = slugify(room.Nombre || '');
 
