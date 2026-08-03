@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { DoorOpen, CheckCircle2, XCircle } from 'lucide-react';
 import RatingDisplay from '../RatingDisplay/RatingDisplay';
-import { RATING_COLUMNS } from '../../constants/ratings';
+import { useEscapeRoomsContext } from '../../contexts/EscapeRoomsContext';
 import { hashColor } from '../../utils/colorHash';
 import classes from './EscapeCard.module.css';
 
@@ -15,6 +15,7 @@ const itemVariants = {
 
 export function EscapeCard({ room, index }) {
   if (!room) return null;
+  const { ratingColumns } = useEscapeRoomsContext();
 
   const tematicas = room.tematicas || [];
   const isSuperada = room.Superada === 'Sí' || room.Superada === true;
@@ -59,7 +60,7 @@ export function EscapeCard({ room, index }) {
         </Group>
 
         <div className={classes.ratings}>
-          {RATING_COLUMNS.map((col) => {
+          {ratingColumns.map((col) => {
             if (room[col]) {
               return (
                 <RatingDisplay key={col} column={col} value={room[col]} compact showLabel />

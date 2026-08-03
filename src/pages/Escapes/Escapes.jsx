@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TextInput, SegmentedControl, Select } from '@mantine/core';
 import { Search, LayoutGrid, Layers } from 'lucide-react';
-import { useEscapeRooms } from '../../hooks/useEscapeRooms';
+import { useEscapeRoomsContext } from '../../contexts/EscapeRoomsContext';
 import { EscapeCard } from '../../components/EscapeCard/EscapeCard';
 import { GroupedAccordion } from '../../components/GroupedAccordion/GroupedAccordion';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
@@ -27,7 +27,7 @@ const gridVariants = {
 };
 
 export const Escapes = () => {
-  const { data, loading, error } = useEscapeRooms();
+  const { data, ratingColumns, loading, error } = useEscapeRoomsContext();
   const [searchTerm, setSearchTerm] = useState('');
   const [viewMode, setViewMode] = useState('grid');  // 'grid' | 'grouped'
   const [groupBy, setGroupBy] = useState('Ciudad');
@@ -122,7 +122,8 @@ export const Escapes = () => {
               onGroupByChange={setGroupBy}
               onSortByChange={setSortBy}
               showRatingOptions={true}
-              hideGroupSelect  // ya lo mostramos arriba en toolbar
+              hideGroupSelect
+              ratingColumns={ratingColumns}
             />
           </motion.div>
         )}

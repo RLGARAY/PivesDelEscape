@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { useEscapeRooms } from '../../hooks/useEscapeRooms';
+import { useEscapeRoomsContext } from '../../contexts/EscapeRoomsContext';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
 import { ErrorState } from '../../components/ErrorState/ErrorState';
-import { RATING_COLUMNS, getRatingValue, getAverageRating } from '../../constants/ratings';
+import { getRatingValue, getAverageRating } from '../../constants/ratings';
 import styles from './Rankings.module.css';
 
 // Temáticas que tienen su propia tabla
@@ -19,7 +19,7 @@ function avg(rooms, col) {
   return vals.reduce((a, b) => a + b, 0) / vals.length;
 }
 
-function RankingTable({ rooms }) {
+function RankingTable({ rooms, ratingColumns }) {
   if (!rooms.length) {
     return (
       <div className={styles.empty}>
@@ -30,7 +30,7 @@ function RankingTable({ rooms }) {
 
   // Sort by global average desc
   const sorted = [...rooms]
-    .map(r => ({ ...r, _avg: getAverageRating(r) }))
+    .map(r => ({ ...r, _avg: getAverageRating(r, ratingColumns) }))
     .sort((a, b) => b._avg - a._avg);
 
   return (
@@ -40,7 +40,7 @@ function RankingTable({ rooms }) {
           <tr>
             <th className={styles.thPos}>#</th>
             <th className={styles.thName}>Sala</th>
-            {RATING_COLUMNS.map(col => (
+            {ratingColumns.map(col => (
               <th key={col} className={styles.thRating} title={col}>
                 {col.length > 5 ? col.slice(0, 4) + '.' : col}
               </th>
@@ -67,7 +67,7 @@ function RankingTable({ rooms }) {
                 <span className={styles.roomName}>{room.Nombre}</span>
                 <span className={styles.roomMeta}>{room.Empresa} · {room.Ciudad}</span>
               </td>
-              {RATING_COLUMNS.map(col => {
+              {ratingColumns.map(col => {
                 const val = getRatingValue(room, col);
                 return (
                   <td key={col} className={styles.tdRating}>
@@ -98,7 +98,7 @@ function RankingTable({ rooms }) {
         <tfoot>
           <tr className={styles.footRow}>
             <td colSpan={2} className={styles.footLabel}>Media del grupo</td>
-            {RATING_COLUMNS.map(col => {
+            {ratingColumns.map(col => {
               const colAvg = avg(rooms, col);
               return (
                 <td key={col} className={styles.footVal}>
@@ -107,7 +107,7 @@ function RankingTable({ rooms }) {
               );
             })}
             <td className={styles.footAvgVal}>
-              {(rooms.reduce((s, r) => s + getAverageRating(r), 0) / rooms.length).toFixed(1)}
+              {(rooms.reduce((s, r) => s + getAverageRating(r, ratingColumns), 0) / rooms.length).toFixed(1)}
             </td>
           </tr>
         </tfoot>
@@ -117,13 +117,13 @@ function RankingTable({ rooms }) {
 }
 
 export const Rankings = () => {
-  const { data, loading, error } = useEscapeRooms();
+  const { data, ratingColumns, loading, error } = useEscapeRoomsContext();
   const [activeTab, setActiveTab] = useState('global');
 
   const playedRooms = useMemo(() => {
     if (!data) return [];
-    return data.filter(r => r.estado === 'jugada' && getAverageRating(r) > 0);
-  }, [data]);
+    return data.filter(r => r.estado === 'jugada' && getAverageRating(r, ratingColumns) > 0);
+  }, [data, ratingColumns]);
 
   const tabs = useMemo(() => [
     { key: 'global', label: 'Global', rooms: playedRooms },
@@ -169,7 +169,7 @@ export const Rankings = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.2 }}
       >
-        <RankingTable rooms={activeRooms} />
+        <RankingTable rooms={activeRooms} ratingColumns={ratingColumns} />
       </motion.div>
     </motion.div>
   );

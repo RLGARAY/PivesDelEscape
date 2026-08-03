@@ -2,11 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { TextInput, Popover, Select, Button, Badge, ActionIcon, Group, Divider } from '@mantine/core';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, SlidersHorizontal, X, ChevronDown } from 'lucide-react';
-import { RATING_COLUMNS } from '../../constants/ratings';
 import classes from './FilterBar.module.css';
 
 export function FilterBar({
   rooms = [],
+  ratingColumns = [],
   onFilterChange,
   onSortChange,
   onSearchChange,
@@ -31,7 +31,7 @@ export function FilterBar({
   const sortOptions = [
     { value: 'Fecha', label: 'Más recientes' },
     { value: 'Nombre', label: 'Nombre (A-Z)' },
-    ...(showRatingSort ? RATING_COLUMNS.map(col => ({ value: col, label: col })) : [])
+    ...(showRatingSort ? ratingColumns.map(col => ({ value: col, label: col })) : [])
   ];
 
   // Count active filters (excluding search)

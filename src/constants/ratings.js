@@ -1,15 +1,3 @@
-export const RATING_COLUMNS = [
-  'Ambientación',
-  'Dificultad',
-  'Actores',
-  'Originalidad',
-  'Puzles',
-  'GM',
-  'Tecnología',
-  'Inmersión',
-  'Fluidez'
-];
-
 export const isNumericRating = (val) => {
   if (val === null || val === undefined || val === '') return false;
   const num = Number(val);
@@ -18,21 +6,22 @@ export const isNumericRating = (val) => {
 
 export const getRatingValue = (room, column) => {
   const val = room[column];
-  if (isNumericRating(val)) {
-    return Number(val);
-  }
+  if (isNumericRating(val)) return Number(val);
   return null;
 };
 
-export const getAverageRating = (room) => {
+/**
+ * Media de todas las columnas de valoración de una sala.
+ * @param {object} room
+ * @param {string[]} columns — columnas detectadas dinámicamente (requerido)
+ */
+export const getAverageRating = (room, columns) => {
+  if (!columns || !columns.length) return 0;
   let sum = 0;
   let count = 0;
-  for (const col of RATING_COLUMNS) {
+  for (const col of columns) {
     const val = getRatingValue(room, col);
-    if (val !== null) {
-      sum += val;
-      count++;
-    }
+    if (val !== null) { sum += val; count++; }
   }
   return count > 0 ? Number((sum / count).toFixed(2)) : 0;
 };

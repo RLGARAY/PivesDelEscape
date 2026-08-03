@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
-import { useEscapeRooms } from '../../hooks/useEscapeRooms';
+import { useEscapeRoomsContext } from '../../contexts/EscapeRoomsContext';
 import { EscapeCarousel } from '../../components/EscapeCarousel/EscapeCarousel';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
 import { ErrorState } from '../../components/ErrorState/ErrorState';
@@ -8,7 +8,7 @@ import { Play, Clock, Percent, Tag } from 'lucide-react';
 import styles from './Home.module.css';
 
 export const Home = () => {
-  const { data, loading, error } = useEscapeRooms();
+  const { data, loading, error } = useEscapeRoomsContext();
 
   const stats = useMemo(() => {
     if (!data) return { jugadas: 0, pendientes: 0, tasaEscape: '—', tematicaFavorita: '—' };

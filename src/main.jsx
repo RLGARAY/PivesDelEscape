@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { MantineProvider, createTheme } from '@mantine/core';
 import { BrowserRouter } from 'react-router-dom';
+import { EscapeRoomsProvider } from './contexts/EscapeRoomsContext';
 import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
 import './styles/global.css';
@@ -18,7 +19,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <MantineProvider defaultColorScheme="dark" theme={theme}>
       <BrowserRouter basename="/PivesDelEscape">
-        <App />
+        <EscapeRoomsProvider>
+          <App />
+        </EscapeRoomsProvider>
       </BrowserRouter>
     </MantineProvider>
   </React.StrictMode>

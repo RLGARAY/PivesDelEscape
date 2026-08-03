@@ -1,17 +1,16 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { useEscapeRooms } from '../../hooks/useEscapeRooms';
+import { useEscapeRoomsContext } from '../../contexts/EscapeRoomsContext';
 import { LoadingState } from '../../components/LoadingState/LoadingState';
 import { ErrorState } from '../../components/ErrorState/ErrorState';
 import { RatingDisplay } from '../../components/RatingDisplay/RatingDisplay';
-import { RATING_COLUMNS } from '../../constants/ratings';
 import { ArrowLeft, DoorOpen, Calendar, MapPin, Building } from 'lucide-react';
 import styles from './EscapeDetail.module.css';
 
 export const EscapeDetail = () => {
   const { slug } = useParams();
-  const { data, loading, error } = useEscapeRooms();
+  const { data, ratingColumns, loading, error } = useEscapeRoomsContext();
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={error.message} />;
@@ -88,7 +87,7 @@ export const EscapeDetail = () => {
       <motion.div variants={itemVariants} className={styles.ratingsSection}>
         <h2 className={styles.sectionTitle}>Valoraciones</h2>
         <div className={styles.ratingsGrid}>
-          {RATING_COLUMNS.map(col => (
+          {ratingColumns.map(col => (
             room[col] ? (
               <div key={col} className={styles.ratingWrapper}>
                 <span className={styles.ratingLabel}>{col}</span>

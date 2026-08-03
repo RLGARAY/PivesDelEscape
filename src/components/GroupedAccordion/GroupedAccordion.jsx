@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Accordion, Select, Group, Badge, Text } from '@mantine/core';
 import { motion } from 'motion/react';
 import EscapeCard from '../EscapeCard/EscapeCard';
-import { RATING_COLUMNS, getAverageRating } from '../../constants/ratings';
+import { getAverageRating } from '../../constants/ratings';
 import classes from './GroupedAccordion.module.css';
 
 export function GroupedAccordion({
@@ -13,11 +13,12 @@ export function GroupedAccordion({
   onSortByChange,
   showRatingOptions = true,
   hideGroupSelect = false,
+  ratingColumns = [],
 }) {
   const groupByOptions = [
     { value: 'Ciudad', label: 'Ciudad' },
     { value: 'Temáticas', label: 'Temáticas' },
-    ...(showRatingOptions ? RATING_COLUMNS.map(col => ({ value: col, label: col })) : [])
+    ...(showRatingOptions ? ratingColumns.map(col => ({ value: col, label: col })) : [])
   ];
 
   const groupedRooms = useMemo(() => {
@@ -87,9 +88,9 @@ export function GroupedAccordion({
               <Group justify="space-between" pr="md">
                 <Text fw={600} className={classes.groupTitle}>{group.key}</Text>
                 <Group gap="xs">
-                  {RATING_COLUMNS.includes(groupBy) && (
+                  {ratingColumns.includes(groupBy) && (
                     <Badge color="yellow" variant="light" size="sm">
-                      {(group.items.reduce((s, r) => s + getAverageRating(r), 0) / group.items.length).toFixed(1)}
+                      {(group.items.reduce((s, r) => s + getAverageRating(r, ratingColumns), 0) / group.items.length).toFixed(1)}
                     </Badge>
                   )}
                   <Badge color="gray" variant="outline" size="sm">
